@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-nexora-canvas: #f4f7fc;
+  --color-nexora-ice: #f2f6fc;
+  --color-nexora-surface: #ffffff;
+  --color-nexora-navy: #0b2a5c;
+  --color-nexora-slate: #334b72;
+  --color-nexora-cyan: #00b4ff;
+  --color-nexora-azure: #0e49b5;
+  --color-ccs-emerald: #1f5648;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #f4f7fc;
+    color: #0b2a5c;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(11, 42, 92, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 42, 92, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(242, 246, 252, 0.85) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@keyframes subtle-gradient-shift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.06);
+    opacity: 0.72;
+  }
+}
+
+.animate-ambient-glow {
+  animation: subtle-gradient-shift 14s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
